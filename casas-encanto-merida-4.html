@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASAS MERIDA MOCE</title>
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       VARIABLES Y RESET GLOBAL
+    =========================== */
+    :root {
+      /* Marca compartida */
+      --blanco: #FDFAF5;
+      --hueso: #F0EBE0;
+      --gris-texto: #4A4035;
+      --sombra: 0 8px 32px rgba(0,0,0,0.12);
+
+      /* Casa Corazón */
+      --cc-rojo: #C84B31;
+      --cc-coral: #E07A5F;
+      --cc-beige: #F2E4D4;
+      --cc-dorado: #C9A84C;
+
+      /* Casa Cardenal */
+      --car-azul: #0daad9;
+      --car-rojo: #e3211f;
+      --car-dorado: #e8c374;
+      --car-menta: #b2f8f0;
+      --car-amarillo: #e4d369;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--blanco);
+      color: var(--gris-texto);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { display: block; width: 100%; }
+
+    /* ===========================
+       NAVEGACIÓN
+    =========================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(253, 250, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,75,49,0.15);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cc-rojo);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span { color: var(--car-azul); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a { color: var(--gris-texto); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cc-rojo); }
+
+    .nav-cta {
+      background: var(--cc-rojo);
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--cc-coral) !important; }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+
+    /* Placeholder de imagen fondo – REEMPLAZA la URL con tu foto real */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* ============================================================
+         CAMBIAR FOTO: reemplaza la línea de abajo con tu imagen real.
+         Ejemplo: background-image: url('fotos/hero-merida.jpg');
+         ============================================================ */
+      background: linear-gradient(135deg, #5C3D2E 0%, #C84B31 40%, #0daad9 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(30,15,5,0.55) 0%, rgba(15,30,50,0.62) 100%);
+    }
+
+    /* Patrón decorativo colonial */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 2rem;
+      color: white;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--car-menta);
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: #fff;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+
+    .hero-title em { color: var(--car-dorado); font-style: italic; }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 2.2rem;
+      color: rgba(255,255,255,0.88);
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    .btn-primary { background: var(--cc-rojo); color: white; }
+    .btn-primary:hover { background: var(--cc-coral); }
+
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.7); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    .btn-azul { background: var(--car-azul); color: white; }
+    .btn-azul:hover { background: #0b90bb; }
+
+    .btn-dorado { background: var(--cc-dorado); color: #3a2800; }
+    .btn-dorado:hover { background: var(--car-dorado); }
+
+    .btn-whatsapp { background: #25D366; color: white; }
+    .btn-whatsapp:hover { background: #1da851; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===========================
+       SECCIONES COMUNES
+    =========================== */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      max-width: 620px;
+      color: #7A6E65;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      border-radius: 2px;
+      margin: 1rem 0 2rem;
+    }
+
+    /* ===========================
+       TARJETAS DE CASAS (PRESENTACIÓN)
+    =========================== */
+    .casas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .casa-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      background: white;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .casa-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.18); }
+
+    /* ============================================================
+       CAMBIAR FOTO DE TARJETA: busca .card-img-corazon o .card-img-cardenal
+       y reemplaza el background con tu URL real.
+       ============================================================ */
+    .card-img {
+      height: 260px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .card-img-corazon {
+      background: linear-gradient(160deg, #8B2500 0%, #C84B31 50%, #E07A5F 100%);
+    }
+
+    .card-img-cardenal {
+      background: linear-gradient(160deg, #0daad9 0%, #0b90bb 40%, #b2f8f0 100%);
+    }
+
+    .card-badge {
+      background: rgba(255,255,255,0.95);
+      border-radius: 50px;
+      padding: 0.3rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .badge-corazon { color: var(--cc-rojo); }
+    .badge-cardenal { color: var(--car-azul); }
+
+    .card-body { padding: 1.8rem; }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-tagline {
+      font-style: italic;
+      color: #7A6E65;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-desc { font-size: 0.95rem; color: #5A5048; margin-bottom: 1.4rem; }
+
+    .card-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+    .stat-icon { font-size: 1.3rem; }
+    .stat-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8E85; font-weight: 400; }
+
+    .card-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+
+    .tag-corazon { background: var(--cc-beige); color: var(--cc-rojo); }
+    .tag-cardenal { background: #e0f7ff; color: var(--car-azul); }
+
+    .card-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* ===========================
+       SECCIÓN INDIVIDUAL CORAZÓN
+    =========================== */
+    .seccion-corazon {
+      background: linear-gradient(180deg, var(--cc-beige) 0%, var(--blanco) 100%);
+      padding: 5rem 2rem;
+    }
+
+    .casa-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .casa-header-bar {
+      width: 6px;
+      height: 80px;
+      border-radius: 3px;
+    }
+
+    .bar-corazon { background: var(--cc-rojo); }
+    .bar-cardenal { background: var(--car-azul); }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+
+    .galeria-item {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .galeria-item:first-child {
+      grid-row: 1 / 3;
+      grid-column: 1 / 2;
+    }
+
+    /* ============================================================
+       CAMBIAR FOTOS DE GALERÍA: cada .galeria-item tiene un estilo inline
+       que puedes editar. Sustituye el degradado por: background-image: url('tu-foto.jpg');
+       background-size: cover; background-position: center;
+       ============================================================ */
+    .galeria-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      font-weight: 700;
+      transition: transform 0.4s;
+    }
+
+    .galeria-item:hover .galeria-placeholder { transform: scale(1.04); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .casa-desc {
+      font-size: 1.05rem;
+      color: #5A5048;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .amenidades-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .amenidades-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    .amenidades-list li::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .check-corazon::before { background: var(--cc-rojo); }
+    .check-cardenal::before { background: var(--car-azul); }
+
+    .especial-box {
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .especial-box-corazon { background: var(--cc-rojo); color: white; }
+    .especial-box-cardenal { background: var(--car-azul); color: white; }
+
+    .especial-box h4 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .especial-box p { font-size: 0.92rem; opacity: 0.9; font-weight: 300; }
+
+    .perfil-box {
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid;
+    }
+
+    .perfil-box-corazon { border-color: var(--cc-coral); background: rgba(200,75,49,0.04); }
+    .perfil-box-cardenal { border-color: var(--car-azul); background: rgba(13,170,217,0.04); }
+
+    .perfil-box h4 { margin-bottom: 0.6rem; font-size: 1rem; }
+    .perfil-box p { font-size: 0.9rem; color: #7A6E65; }
+
+    /* ===========================
+       SECCIÓN CARDENAL
+    =========================== */
+    .seccion-cardenal {
+      background: linear-gradient(180deg, #e8f9fd 0%, var(--blanco) 100%);
+      padding: 5rem 2rem;
+    }
+
+    /* ===========================
+       POR QUÉ CENTRO
+    =========================== */
+    .porque-centro {
+      background: var(--gris-texto);
+      color: white;
+      padding: 5rem 2rem;
+    }
+
+    .porque-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .porque-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    .porque-item:hover { background: rgba(255,255,255,0.1); }
+
+    .porque-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .porque-item h4 { font-size: 1rem; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+    .porque-item p { font-size: 0.88rem; opacity: 0.7; font-weight: 300; }
+
+    /* ===========================
+       TABLA COMPARATIVA
+    =========================== */
+    .comparativa { padding: 5rem 2rem; background: var(--hueso); }
+
+    .tabla-wrap { overflow-x: auto; border-radius: 16px; box-shadow: var(--sombra); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.93rem;
+    }
+
+    thead { background: var(--gris-texto); color: white; }
+    thead th { padding: 1rem 1.5rem; text-align: left; font-family: 'Playfair Display', serif; font-size: 1rem; }
+    thead th:first-child { border-radius: 16px 0 0 0; }
+    thead th:last-child { border-radius: 0 16px 0 0; }
+    thead th.th-corazon { color: var(--cc-coral); }
+    thead th.th-cardenal { color: var(--car-menta); }
+
+    tbody tr { border-bottom: 1px solid #F0EBE0; transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #FDFAF5; }
+    tbody td { padding: 0.9rem 1.5rem; color: #5A5048; }
+    tbody td:first-child { font-weight: 700; color: var(--gris-texto); }
+    tbody td:nth-child(2) { color: var(--cc-rojo); }
+    tbody td:nth-child(3) { color: var(--car-azul); }
+
+    /* ===========================
+       GUÍA LOCAL
+    =========================== */
+    .guia-local { padding: 5rem 2rem; }
+
+    .guia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .guia-categoria {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: box-shadow 0.2s;
+    }
+
+    .guia-categoria:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.13); }
+
+    .guia-cat-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .guia-cat-name { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.8rem; }
+
+    .guia-items { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .guia-items li { font-size: 0.85rem; color: #7A6E65; padding-left: 0.8rem; position: relative; }
+    .guia-items li::before { content: '·'; position: absolute; left: 0; color: var(--cc-coral); font-weight: 900; }
+
+    /* ===========================
+       CONFIANZA / RESEÑAS
+    =========================== */
+    .confianza { background: var(--cc-beige); padding: 5rem 2rem; }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .stat-big { text-align: center; }
+    .stat-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--cc-rojo);
+      line-height: 1;
+    }
+    .stat-big-label { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: #9A8E85; }
+
+    .resenas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .resena-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.6rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .estrellas { color: var(--cc-dorado); font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .resena-text { font-size: 0.93rem; color: #5A5048; font-style: italic; margin-bottom: 1rem; font-weight: 300; }
+    .resena-autor { font-size: 0.82rem; font-weight: 700; color: var(--gris-texto); }
+    .resena-sub { font-size: 0.78rem; color: #9A8E85; }
+
+    /* ===========================
+       CTA FINAL
+    =========================== */
+    .cta-final {
+      background: linear-gradient(135deg, var(--cc-rojo) 0%, #8B2500 50%, #1a3a5c 100%);
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    .cta-final-content { position: relative; z-index: 1; }
+
+    .cta-final h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .cta-final p { font-size: 1.05rem; opacity: 0.85; margin-bottom: 2.5rem; font-weight: 300; }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: #1A1410;
+      color: rgba(255,255,255,0.7);
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand span { color: var(--car-azul); }
+
+    .footer-sub { font-size: 0.85rem; margin-bottom: 1rem; }
+
+    .footer-social { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* CAMBIAR ENLACE REDES: reemplaza '#' con tu URL real */
+    .social-link {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .social-link:hover { opacity: 0.75; }
+
+    .sl-instagram { background: #E1306C; color: white; }
+    .sl-airbnb { background: #FF5A5F; color: white; }
+    .sl-whatsapp { background: #25D366; color: white; }
+
+    .footer-col h5 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .footer-col ul li { font-size: 0.85rem; }
+    .footer-col ul li a { transition: color 0.2s; }
+    .footer-col ul li a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .galeria { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px; }
+      .galeria-item:first-child { grid-row: 1; grid-column: 1 / 3; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===========================
+       UTILIDADES
+    =========================== */
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 1rem; }
+    .mt-2 { margin-top: 2rem; }
+    .mb-0 { margin-bottom: 0; }
+
+    /* Animación suave de entrada */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <nav>
+    <div class="nav-brand">Casas con Encanto <span>Mérida</span></div>
+    <ul class="nav-links">
+      <li><a href="#casas">Las Casas</a></li>
+      <li><a href="#corazon">Casa Corazón</a></li>
+      <li><a href="#cardenal">Casa Cardenal</a></li>
+      <li><a href="#guia">Guía Local</a></li>
+      <!-- CAMBIAR ENLACE: reemplaza '#' con tu WhatsApp o enlace de contacto -->
+      <li><a href="#" class="nav-cta">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow fade-up">Centro Histórico · Mérida, Yucatán</p>
+      <h1 class="hero-title fade-up delay-1">
+        Vive Mérida desde casas con <em>historia</em>, comodidad y encanto local
+      </h1>
+      <p class="hero-sub fade-up delay-2">
+        Dos estancias únicas en el Centro de Mérida para disfrutar la ciudad con privacidad, estilo y ubicación estratégica. Más de 5 años dando la bienvenida a viajeros del mundo.
+      </p>
+      <div class="hero-btns fade-up delay-3">
+        <a href="#casas" class="btn btn-primary">Ver casas</a>
+        <!-- CAMBIAR ENLACE: reemplaza '#' con tu perfil o listado en Airbnb -->
+        <a href="#" class="btn btn-outline" target="_blank">Reservar por Airbnb</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Descubrir</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== TARJETAS DE CASAS ===== -->
+  <section id="casas" style="padding: 5rem 2rem; background: var(--blanco);">
+    <div class="container">
+      <p class="section-label" style="color: var(--cc-rojo);">Nuestras propiedades</p>
+      <h2 class="section-title">Dos casas, una misma hospitalidad</h2>
+      <div class="divider" style="background: var(--cc-rojo);"></div>
+      <p class="section-sub">Cada casa tiene su propia personalidad, pero comparten lo más importante: ubicación privilegiada, comodidad real y la calidez del Centro de Mérida.</p>
+
+      <div class="casas-grid">
+
+        <!-- Tarjeta Casa Corazón -->
+        <div class="casa-card">
+          <!-- CAMBIAR FOTO: reemplaza el background-color/gradient con background-image: url('tu-foto.jpg'); background-size: cover; -->
+          <div class="card-img card-img-corazon">
+            <span class="card-badge badge-corazon">🏠 Casa Corazón</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name" style="color: var(--cc-rojo);">Casa Corazón</h3>
+            <p class="card-tagline">"Una casa con alma yucateca en el corazón de Mérida."</p>
+            <p class="card-desc">Casa colonial colorida con paredes vibrantes, patio privado, jacuzzi al aire libre y parrilla. Con encanto tipo "Frida Kahlo" y garaje privado — algo poco común en el Centro.</p>
+            <div class="card-stats">
+              <div class="stat">
+                <span class="stat-icon">👤</span>
+                <span>4</span>
+                <span class="stat-label">Huéspedes</span>
+              </div>
+              <div class="stat">
+                <span class="stat-icon">🛏</span>
+                <span>2</span>
+                <span class="stat-label">Habitaciones</span>
+              </div>
+              <div class="stat">
+                <span class="stat-icon">🚿</span>
+                <span>1.5</span>
+                <span class="stat-label">Baños</span>
+              </div>
+            </div>
+            <div class="card-amenities">
+              <span class="tag tag-corazon">Wi-Fi</span>
+              <span class="tag tag-corazon">A/C</span>
+              <span class="tag tag-corazon">Cocina equipada</span>
+              <span class="tag tag-corazon">Jacuzzi privado</span>
+              <span class="tag tag-corazon">Parrilla / Grill</span>
+              <span class="tag tag-corazon">Garaje privado</span>
+              <span class="tag tag-corazon">Lavandería</span>
+              <span class="tag tag-corazon">2 bicicletas 🚲</span>
+            </div>
+            <div class="card-btns">
+              <a href="#corazon" class="btn btn-primary" style="font-size:0.8rem; padding: 0.7rem 1.4rem;">Ver detalles</a>
+              <a href="https://www.airbnb.mx/rooms/20233924" class="btn btn-dorado" style="font-size:0.8rem; padding: 0.7rem 1.4rem;" target="_blank">Reservar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Casa Cardenal -->
+        <div class="casa-card">
+          <!-- CAMBIAR FOTO: reemplaza el gradient con background-image: url('tu-foto.jpg'); background-size: cover; -->
+          <div class="card-img card-img-cardenal">
+            <span class="card-badge badge-cardenal">🏠 Casa Cardenal</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name" style="color: var(--car-azul);">Casa Cardenal</h3>
+            <p class="card-tagline">"Un refugio fresco y luminoso en el Centro de Mérida."</p>
+            <p class="card-desc">Oasis tropical con jardines interiores, alberca infinity privada y habitaciones separadas en dos niveles. Fachada colonial fotogénica y ubicación a 2 min de la terminal ADO.</p>
+            <div class="card-stats">
+              <div class="stat">
+                <span class="stat-icon">👤</span>
+                <span>4</span>
+                <span class="stat-label">Huéspedes</span>
+              </div>
+              <div class="stat">
+                <span class="stat-icon">🛏</span>
+                <span>2</span>
+                <span class="stat-label">Habitaciones</span>
+              </div>
+              <div class="stat">
+                <span class="stat-icon">🚿</span>
+                <span>2.5</span>
+                <span class="stat-label">Baños</span>
+              </div>
+            </div>
+            <div class="card-amenities">
+              <span class="tag tag-cardenal">Wi-Fi</span>
+              <span class="tag tag-cardenal">A/C central</span>
+              <span class="tag tag-cardenal">Cocina equipada</span>
+              <span class="tag tag-cardenal">Alberca infinity</span>
+              <span class="tag tag-cardenal">Jardín privado</span>
+              <span class="tag tag-cardenal">Lavadora + Secadora</span>
+              <span class="tag tag-cardenal">Tina en suite</span>
+              <span class="tag tag-cardenal">Check-in autónomo</span>
+            </div>
+            <div class="card-btns">
+              <a href="#cardenal" class="btn btn-azul" style="font-size:0.8rem; padding: 0.7rem 1.4rem;">Ver detalles</a>
+              <a href="https://www.airbnb.mx/rooms/26299131" class="btn btn-dorado" style="font-size:0.8rem; padding: 0.7rem 1.4rem;" target="_blank">Reservar</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN CASA CORAZÓN ===== -->
+  <section class="seccion-corazon" id="corazon">
+    <div class="container">
+
+      <div class="casa-header">
+        <div class="casa-header-bar bar-corazon"></div>
+        <div>
+          <p class="section-label" style="color: var(--cc-rojo);">Una experiencia única</p>
+          <h2 class="section-title" style="color: var(--cc-rojo);">Casa Corazón</h2>
+          <p style="font-style:italic; color:#7A6E65;">"Una casa con alma yucateca en el corazón de Mérida."</p>
+        </div>
+      </div>
+
+      <!-- Galería Casa Corazón -->
+      <!-- CAMBIAR FOTOS: en cada .galeria-placeholder, reemplaza el estilo del padre .galeria-item
+           con: style="background-image: url('tu-foto.jpg'); background-size: cover; background-position: center;" -->
+      <div class="galeria">
+        <div class="galeria-item" style="background: linear-gradient(160deg, #8B2500, #C84B31);">
+          <div class="galeria-placeholder">[Foto principal]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #C84B31, #E07A5F);">
+          <div class="galeria-placeholder">[Foto 2]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #E07A5F, #F2E4D4);">
+          <div class="galeria-placeholder">[Foto 3]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #C9A84C, #8B2500);">
+          <div class="galeria-placeholder">[Foto 4]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #F2E4D4, #C84B31);">
+          <div class="galeria-placeholder">[Foto 5]</div>
+        </div>
+      </div>
+
+      <!-- Información Casa Corazón -->
+      <div class="info-grid">
+        <div>
+          <h3 style="font-size:1.4rem; margin-bottom:1rem; color: var(--cc-rojo);">Casa colonial con identidad yucateca auténtica</h3>
+          <p class="casa-desc">Casa Corazón es una casa completa en una zona estratégica del Centro de Mérida, ideal para quienes buscan hospedarse cerca de restaurantes, mercados, museos y calles tradicionales. Su diseño destaca por paredes coloridas, muros de piedra, puertas rojas, textiles mexicanos y detalles artesanales que reflejan el carácter alegre de Yucatán.</p>
+          <p class="casa-desc">Cuenta con patio privado, jacuzzi al aire libre, parrilla, cocina equipada, lavandería y garaje privado — un beneficio poco común en el Centro. Y tiene un detalle muy especial: ¡fue locación del video musical "Qué ganas de verte" de Marco Antonio Solís!</p>
+          <p style="font-size:0.85rem; color:#9A8E85; margin-bottom:1.2rem;">📍 Calle 64-A #520 x 75 y 77, Col. Centro, Mérida, Yucatán · 5 min a pie del Parque San Juan · 10 min caminando a Plaza Grande</p>
+
+          <h4 style="margin-bottom:0.8rem; font-size:1rem;">✅ Amenidades</h4>
+          <ul class="amenidades-list">
+            <li class="check-corazon">Wi-Fi de alta velocidad</li>
+            <li class="check-corazon">Aire acondicionado en ambas recámaras y comedor</li>
+            <li class="check-corazon">Cocina equipada con utensilios, cafetera y lavaplatos</li>
+            <li class="check-corazon">Jacuzzi privado al aire libre en el jardín</li>
+            <li class="check-corazon">Parrilla / Grill en el patio</li>
+            <li class="check-corazon">Garaje privado para un auto familiar</li>
+            <li class="check-corazon">Lavadora y secadora</li>
+            <li class="check-corazon">2 bicicletas rojas para explorar el Centro</li>
+            <li class="check-corazon">Mesa y 4 sillas exteriores en el jardín</li>
+            <li class="check-corazon">Check-in autónomo con candado de combinación</li>
+            <li class="check-corazon">Ropa de cama, toallas y amenidades de baño</li>
+            <li class="check-corazon">Cuna portátil disponible</li>
+            <li class="check-corazon">TV en sala · Espacio para trabajar</li>
+          </ul>
+
+          <a href="https://www.airbnb.mx/rooms/20233924" class="btn btn-primary" target="_blank">Reservar Casa Corazón en Airbnb</a>
+        </div>
+
+        <div>
+          <div class="especial-box especial-box-corazon">
+            <h4>¿Qué hace especial a Casa Corazón?</h4>
+            <p>Su auténtica identidad yucateca tipo "Frida Kahlo", con muros de piedra, colores vibrantes y textiles mexicanos. El jacuzzi al aire libre, el garaje privado y las 2 bicicletas incluidas son detalles que pocas casas en el Centro pueden ofrecer. Y fue locación del videoclip de Marco Antonio Solís. 🎬</p>
+          </div>
+
+          <div class="perfil-box perfil-box-corazon mt-2">
+            <h4 style="color: var(--cc-rojo);">🎯 Perfil del huésped ideal</h4>
+            <p>Parejas en escapada romántica · Familias pequeñas · Grupos de amigos · Viajeros de trabajo · Quienes buscan una experiencia visual y cultural auténtica en Mérida</p>
+          </div>
+
+          <div style="background: white; border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07);">
+            <p style="font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--gris-texto);">💰 Precio referencia</p>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--cc-rojo);">$1,715 MXN / noche</div>
+            <div style="font-size:0.8rem; color:#9A8E85;">~$2,018 MXN con impuestos · Precio sujeto a disponibilidad en Airbnb</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN CASA CARDENAL ===== -->
+  <section class="seccion-cardenal" id="cardenal">
+    <div class="container">
+
+      <div class="casa-header">
+        <div class="casa-header-bar bar-cardenal"></div>
+        <div>
+          <p class="section-label" style="color: var(--car-azul);">Frescura y luminosidad</p>
+          <h2 class="section-title" style="color: var(--car-azul);">Casa Cardenal</h2>
+          <p style="font-style:italic; color:#7A6E65;">"Un refugio fresco y luminoso en el Centro de Mérida."</p>
+        </div>
+      </div>
+
+      <!-- Galería Casa Cardenal -->
+      <!-- CAMBIAR FOTOS: mismo proceso que en Casa Corazón -->
+      <div class="galeria">
+        <div class="galeria-item" style="background: linear-gradient(160deg, #0daad9, #0b90bb);">
+          <div class="galeria-placeholder">[Foto principal]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #b2f8f0, #0daad9);">
+          <div class="galeria-placeholder">[Foto 2]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #e8c374, #e4d369);">
+          <div class="galeria-placeholder">[Foto 3]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #e3211f, #e8c374);">
+          <div class="galeria-placeholder">[Foto 4]</div>
+        </div>
+        <div class="galeria-item" style="background: linear-gradient(160deg, #0daad9, #e4d369);">
+          <div class="galeria-placeholder">[Foto 5]</div>
+        </div>
+      </div>
+
+      <!-- Información Casa Cardenal -->
+      <div class="info-grid">
+        <div>
+          <h3 style="font-size:1.4rem; margin-bottom:1rem; color: var(--car-azul);">Un oasis privado en el corazón de la ciudad</h3>
+          <p class="casa-desc">Casa Cardenal es una residencia completa con jardines interiores, alberca infinity privada y habitaciones separadas en dos niveles — lo que le da una privacidad excepcional. Su fachada colonial azul turquesa es fotogénica y única en el barrio.</p>
+          <p class="casa-desc">Ideal para quienes quieren descansar en la alberca, explorar Mérida a pie y regresar a un hogar amplio y tranquilo. Su ubicación estratégica la convierte en base perfecta: la terminal ADO está a 2 minutos en coche, y el Centro Histórico a 6.</p>
+          <p style="font-size:0.85rem; color:#9A8E85; margin-bottom:1.2rem;">📍 Calle 70 #550-A x 69 y 71, Centro, Mérida, Yucatán · 2 min a la terminal ADO · 3 min caminando a tiendas · Permite estancias de 28+ días</p>
+
+          <h4 style="margin-bottom:0.8rem; font-size:1rem;">✅ Amenidades</h4>
+          <ul class="amenidades-list">
+            <li class="check-cardenal">Wi-Fi disponible en toda la casa</li>
+            <li class="check-cardenal">Aire acondicionado central en habitaciones</li>
+            <li class="check-cardenal">Cocina equipada: refrigerador, estufa, horno, microondas, cafetera</li>
+            <li class="check-cardenal">Alberca infinity privada (disponible 24h todo el año)</li>
+            <li class="check-cardenal">Jardín privado con valla perimetral</li>
+            <li class="check-cardenal">Patio amplio con muebles exteriores y camastros</li>
+            <li class="check-cardenal">Lavadora y secadora gratuitas</li>
+            <li class="check-cardenal">Bañera / Tina en suite de recámara 2</li>
+            <li class="check-cardenal">Regadera tipo lluvia en recámara 1</li>
+            <li class="check-cardenal">Check-in autónomo con caja de seguridad</li>
+            <li class="check-cardenal">TV con cable en habitaciones y áreas interiores</li>
+            <li class="check-cardenal">Estacionamiento en calle frente a la propiedad</li>
+            <li class="check-cardenal">Espacio de trabajo con mesa · Entrada privada</li>
+          </ul>
+
+          <a href="https://www.airbnb.mx/rooms/26299131" class="btn btn-azul" target="_blank">Reservar Casa Cardenal en Airbnb</a>
+        </div>
+
+        <div>
+          <div class="especial-box especial-box-cardenal">
+            <h4>¿Qué hace especial a Casa Cardenal?</h4>
+            <p>La combinación de alberca infinity privada, jardines interiores y habitaciones separadas en dos niveles crea una sensación de resort boutique dentro del Centro de Mérida. Su fachada azul turquesa es de las más fotogénicas del barrio, y su ubicación a 2 minutos de la terminal ADO la hace perfecta para llegar desde cualquier destino del sureste.</p>
+          </div>
+
+          <div class="perfil-box perfil-box-cardenal mt-2">
+            <h4 style="color: var(--car-azul);">🎯 Perfil del huésped ideal</h4>
+            <p>Parejas y familias que valoran la privacidad · Nómadas digitales · Viajeros que llegan por ADO · Quienes buscan estancias largas · Amantes de los espacios con jardín y alberca</p>
+          </div>
+
+          <div style="background: white; border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07);">
+            <p style="font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--gris-texto);">💰 Precio referencia</p>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--car-azul);">$2,386 MXN / noche</div>
+            <div style="font-size:0.8rem; color:#9A8E85;">~$2,806 MXN con impuestos · Precio sujeto a disponibilidad en Airbnb</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== POR QUÉ CENTRO DE MÉRIDA ===== -->
+  <section class="porque-centro">
+    <div class="container">
+      <p class="section-label text-center" style="color: var(--car-menta);">La ubicación lo cambia todo</p>
+      <h2 class="section-title text-center" style="color: white;">¿Por qué hospedarte en el Centro de Mérida?</h2>
+      <div class="divider" style="background: var(--cc-coral); margin: 1rem auto 0;"></div>
+
+      <div class="porque-grid">
+        <div class="porque-item">
+          <div class="porque-icon">🍽</div>
+          <h4>Restaurantes y cafés</h4>
+          <p>A pasos de los mejores lugares para comer y tomar café, desde mercados locales hasta restaurantes galardonados.</p>
+        </div>
+        <div class="porque-item">
+          <div class="porque-icon">🏛</div>
+          <h4>Patrimonio histórico</h4>
+          <p>Vive rodeado de arquitectura colonial, mansiones del Porfiriato y calles empedradas que cuentan siglos de historia.</p>
+        </div>
+        <div class="porque-item">
+          <div class="porque-icon">🎭</div>
+          <h4>Vida cultural activa</h4>
+          <p>Museos, galerías, mercados, eventos y la famosa Noche Blanca están al alcance de tus pies.</p>
+        </div>
+        <div class="porque-item">
+          <div class="porque-icon">🛵</div>
+          <h4>Movilidad total</h4>
+          <p>Conecta fácilmente con Paseo Montejo, Zona Rosa, mercados y el aeropuerto sin complicaciones.</p>
+        </div>
+        <div class="porque-item">
+          <div class="porque-icon">🌺</div>
+          <h4>Experiencia local auténtica</h4>
+          <p>Conoce el barrio, habla con los vecinos, compra en el mercado. El Centro es donde late el corazón de Mérida.</p>
+        </div>
+        <div class="porque-item">
+          <div class="porque-icon">🌙</div>
+          <h4>Noche tranquila</h4>
+          <p>A pesar de estar en pleno corazón de la ciudad, nuestras casas ofrecen privacidad y descanso real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TABLA COMPARATIVA ===== -->
+  <section class="comparativa" id="comparar">
+    <div class="container">
+      <p class="section-label" style="color: var(--cc-rojo);">¿Cuál es la tuya?</p>
+      <h2 class="section-title">Comparación rápida</h2>
+      <div class="divider" style="background: var(--car-azul);"></div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th class="th-corazon">🏠 Casa Corazón</th>
+              <th class="th-cardenal">🏠 Casa Cardenal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Estilo</td>
+              <td>Colonial cálido y romántico</td>
+              <td>Fresco, luminoso y vibrante</td>
+            </tr>
+            <tr>
+              <td>Ideal para</td>
+              <td>Parejas y familias pequeñas</td>
+              <td>Exploradores y nómadas digitales</td>
+            </tr>
+            <tr>
+              <td>Capacidad</td>
+              <td>4 huéspedes (+ 4 en colchones con aviso)</td>
+              <td>4 huéspedes (+ 4 en colchones con aviso)</td>
+            </tr>
+            <tr>
+              <td>Habitaciones</td>
+              <td>2 recámaras con camas matrimoniales</td>
+              <td>2 recámaras con camas matrimoniales</td>
+            </tr>
+            <tr>
+              <td>Baños</td>
+              <td>1.5 baños</td>
+              <td>2.5 baños (2 completos + medio baño)</td>
+            </tr>
+            <tr>
+              <td>Ambiente</td>
+              <td>Terracota · Coral · Dorado</td>
+              <td>Azul cielo · Menta · Amarillo</td>
+            </tr>
+            <tr>
+              <td>Amenidades clave</td>
+              <td>Jacuzzi · Parrilla · Garaje · Bicicletas · A/C · Cocina</td>
+              <td>Alberca infinity · Jardín · Tina · Lavadora · A/C · Cocina</td>
+            </tr>
+            <tr>
+              <td>Mejor tipo de estancia</td>
+              <td>Escapadas románticas · Vacaciones en familia · Grupos de amigos</td>
+              <td>Estancias largas · Work & Travel · Familias que valoran privacidad</td>
+            </tr>
+            <tr>
+              <td>Precio aprox.</td>
+              <td>$1,715 MXN / noche</td>
+              <td>$2,386 MXN / noche</td>
+            </tr>
+            <tr>
+              <td>Link de reserva</td>
+              <td><a href="https://www.airbnb.mx/rooms/20233924" target="_blank" style="color:var(--cc-rojo); font-weight:700;">Reservar →</a></td>
+              <td><a href="https://www.airbnb.mx/rooms/26299131" target="_blank" style="color:var(--car-azul); font-weight:700;">Reservar →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GUÍA LOCAL ===== -->
+  <section class="guia-local" id="guia">
+    <div class="container">
+      <p class="section-label" style="color: var(--car-azul);">Consejos de anfitrión</p>
+      <h2 class="section-title">Recomendaciones locales para vivir Mérida como local</h2>
+      <div class="divider" style="background: var(--cc-dorado);"></div>
+      <p class="section-sub">Después de años recibiendo huéspedes, conocemos los mejores rincones de nuestra ciudad. Esta es nuestra guía personal.</p>
+
+      <div class="guia-grid">
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">☕</div>
+          <div class="guia-cat-name">Cafés</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega nombres reales de cafés que recomiendes -->
+            <li>[Agregar café recomendado 1]</li>
+            <li>[Agregar café recomendado 2]</li>
+            <li>[Agregar café recomendado 3]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🌅</div>
+          <div class="guia-cat-name">Desayunos</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega lugares para desayunar -->
+            <li>[Agregar lugar para desayunar 1]</li>
+            <li>[Agregar lugar para desayunar 2]</li>
+            <li>[Agregar lugar para desayunar 3]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🫔</div>
+          <div class="guia-cat-name">Comida yucateca</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega restaurantes de comida yucateca -->
+            <li>[Cochinita pibil recomendada]</li>
+            <li>[Sopa de lima favorita]</li>
+            <li>[Mercado local cercano]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🍹</div>
+          <div class="guia-cat-name">Bares y cocteles</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega bares o lugares para tomar algo -->
+            <li>[Agregar bar recomendado 1]</li>
+            <li>[Agregar bar recomendado 2]</li>
+            <li>[Agregar rooftop o terraza]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🏛</div>
+          <div class="guia-cat-name">Museos y cultura</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega museos y puntos culturales cercanos -->
+            <li>[Agregar museo 1]</li>
+            <li>[Agregar museo 2]</li>
+            <li>[Agregar punto cultural]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🚶</div>
+          <div class="guia-cat-name">Spots para caminar</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega rutas a pie o parques cercanos -->
+            <li>[Agregar parque o plaza cercana]</li>
+            <li>[Ruta recomendada a pie]</li>
+            <li>[Mercado o tianguis cercano]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🛒</div>
+          <div class="guia-cat-name">Farmacias y tiendas</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega servicios útiles cerca de las casas -->
+            <li>[Farmacia más cercana]</li>
+            <li>[Tienda de abarrotes]</li>
+            <li>[Supermercado cercano]</li>
+          </ul>
+        </div>
+        <div class="guia-categoria">
+          <div class="guia-cat-icon">🗺</div>
+          <div class="guia-cat-name">Puntos turísticos</div>
+          <ul class="guia-items">
+            <!-- CAMBIAR: agrega puntos turísticos recomendados -->
+            <li>[Agregar punto turístico 1]</li>
+            <li>[Cenote cercano recomendado]</li>
+            <li>[Excursión sugerida desde Mérida]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFIANZA ===== -->
+  <section class="confianza" id="confianza">
+    <div class="container">
+      <p class="section-label text-center" style="color: var(--cc-rojo);">Lo que dicen nuestros huéspedes</p>
+      <h2 class="section-title text-center">5 años creando experiencias memorables</h2>
+      <div class="divider" style="background: var(--cc-dorado); margin: 1rem auto 2.5rem;"></div>
+
+      <div class="stats-row">
+        <div class="stat-big">
+          <div class="stat-big-num">5+</div>
+          <div class="stat-big-label">Años de experiencia</div>
+        </div>
+        <div class="stat-big">
+          <!-- CAMBIAR: reemplaza con tu número real de reseñas -->
+          <div class="stat-big-num">[N]</div>
+          <div class="stat-big-label">Reseñas en Airbnb</div>
+        </div>
+        <div class="stat-big">
+          <!-- CAMBIAR: reemplaza con tu calificación real promedio -->
+          <div class="stat-big-num">[4.X]★</div>
+          <div class="stat-big-label">Calificación promedio</div>
+        </div>
+        <div class="stat-big">
+          <div class="stat-big-num">2</div>
+          <div class="stat-big-label">Casas con encanto</div>
+        </div>
+      </div>
+
+      <div class="resenas-grid">
+        <div class="resena-card">
+          <div class="estrellas">★★★★★</div>
+          <!-- CAMBIAR: reemplaza con una reseña real copiada de Airbnb -->
+          <p class="resena-text">"[Agregar reseña destacada de Airbnb. Recuerda pedir permiso antes de publicar opiniones de tus huéspedes.]"</p>
+          <div class="resena-autor">[Nombre del huésped]</div>
+          <div class="resena-sub">Casa Corazón · [Mes, Año]</div>
+        </div>
+        <div class="resena-card">
+          <div class="estrellas">★★★★★</div>
+          <!-- CAMBIAR: reemplaza con una reseña real copiada de Airbnb -->
+          <p class="resena-text">"[Agregar segunda reseña destacada. Incluye variedad: parejas, familias, viajeros solos.]"</p>
+          <div class="resena-autor">[Nombre del huésped]</div>
+          <div class="resena-sub">Casa Cardenal · [Mes, Año]</div>
+        </div>
+        <div class="resena-card">
+          <div class="estrellas">★★★★★</div>
+          <!-- CAMBIAR: reemplaza con una reseña real copiada de Airbnb -->
+          <p class="resena-text">"[Agregar tercera reseña. Idealmente que destaque ubicación, limpieza o la atención del anfitrión.]"</p>
+          <div class="resena-autor">[Nombre del huésped]</div>
+          <div class="resena-sub">Casa Corazón · [Mes, Año]</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:2.5rem; padding:1.5rem; background:white; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+        <p style="font-size:1rem; color:#5A5048; font-style:italic; margin-bottom:0.5rem;">Atención personalizada · Limpieza impecable · Ubicación estratégica · Hospitalidad genuina</p>
+        <p style="font-size:0.85rem; color:#9A8E85;">Somos anfitriones comprometidos con que tu estancia en Mérida sea inolvidable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-final">
+    <div class="cta-final-content container">
+      <p style="font-size:0.8rem; letter-spacing:0.3em; text-transform:uppercase; color: var(--car-menta); margin-bottom:0.8rem;">Tu próxima estancia te espera</p>
+      <h2>¿Listo para hospedarte en el Centro de Mérida?</h2>
+      <p>Elige tu casa, selecciona tus fechas y vive Mérida de la forma más auténtica. Estamos listos para recibirte.</p>
+      <div class="cta-btns">
+        <a href="https://www.airbnb.mx/rooms/20233924" class="btn btn-primary" target="_blank">Reservar Casa Corazón</a>
+        <a href="https://www.airbnb.mx/rooms/26299131" class="btn btn-azul" target="_blank">Reservar Casa Cardenal</a>
+        <!-- CAMBIAR ENLACE: reemplaza '#' con tu número de WhatsApp: https://wa.me/529991234567 -->
+        <a href="#" class="btn btn-whatsapp" target="_blank">Contactar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Casas con Encanto <span>Mérida</span></div>
+        <p class="footer-sub">Casa Corazón &amp; Casa Cardenal<br>Centro de Mérida, Yucatán, México</p>
+        <div class="footer-social">
+          <!-- CAMBIAR ENLACES: reemplaza '#' con tus redes reales -->
+          <a href="#" class="social-link sl-instagram" target="_blank">Instagram</a>
+          <a href="#" class="social-link sl-airbnb" target="_blank">Airbnb</a>
+          <!-- CAMBIAR ENLACE: reemplaza '#' con tu WhatsApp: https://wa.me/529991234567 -->
+          <a href="#" class="social-link sl-whatsapp" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Casa Corazón</h5>
+        <ul>
+          <li><a href="#corazon">Ver detalles</a></li>
+          <li><a href="https://www.airbnb.mx/rooms/20233924" target="_blank">Reservar en Airbnb</a></li>
+          <li><a href="#comparar">Comparar casas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Casa Cardenal</h5>
+        <ul>
+          <li><a href="#cardenal">Ver detalles</a></li>
+          <li><a href="https://www.airbnb.mx/rooms/26299131" target="_blank">Reservar en Airbnb</a></li>
+          <li><a href="#comparar">Comparar casas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Explora</h5>
+        <ul>
+          <li><a href="#guia">Guía local</a></li>
+          <li><a href="#porque-centro">¿Por qué el Centro?</a></li>
+          <li><a href="#confianza">Reseñas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Casas con Encanto Mérida · Centro Histórico, Mérida, Yucatán · Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+</body>
+</html>
